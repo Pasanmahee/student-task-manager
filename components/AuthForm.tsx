@@ -21,6 +21,32 @@ export function AuthForm({ mode }: { mode: Mode }) {
       password: String(formData.get("password") ?? ""),
     };
 
+    if (mode === "register") {
+      if (payload.name.trim().length < 2) {
+        setError("Name must be at least 2 characters");
+        return;
+      }
+      if (payload.name.trim().length > 60) {
+        setError("Name must be 60 characters or fewer");
+        return;
+      }
+    }
+
+    if (!/^\S+@\S+\.\S+$/.test(payload.email.trim())) {
+      setError("Enter a valid email address");
+      return;
+    }
+
+    if (payload.password.length < 8) {
+      setError("Password must be at least 8 characters");
+      return;
+    }
+
+    if (mode === "register" && (!/[A-Z]/.test(payload.password) || !/[a-z]/.test(payload.password) || !/[0-9]/.test(payload.password))) {
+      setError("Password must include uppercase, lowercase, and number characters");
+      return;
+    }
+
     startTransition(async () => {
       if (mode === "register") {
         const response = await fetch("/api/register", {
@@ -64,16 +90,16 @@ export function AuthForm({ mode }: { mode: Mode }) {
         {mode === "register" && (
           <label className="block">
             <span className="mb-2 block text-sm font-semibold text-slate-300">Name</span>
-            <input name="name" className="input" placeholder="Jane Student" />
+            <input name="name" className="input" placeholder="Jane Student" minLength={2} maxLength={60} required />
           </label>
         )}
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-slate-300">Email</span>
-          <input name="email" type="email" className="input" placeholder="student@example.com" defaultValue={mode === "login" ? "demo@student.local" : ""} />
+          <input name="email" type="email" className="input" placeholder="student@example.com" defaultValue={mode === "login" ? "demo@student.local" : ""} maxLength={120} required />
         </label>
         <label className="block">
           <span className="mb-2 block text-sm font-semibold text-slate-300">Password</span>
-          <input name="password" type="password" className="input" placeholder="Minimum 8 characters" defaultValue={mode === "login" ? "Student@123" : ""} />
+          <input name="password" type="password" className="input" placeholder="Minimum 8 characters" defaultValue={mode === "login" ? "Student@123" : ""} minLength={8} maxLength={72} required />
         </label>
       </div>
 

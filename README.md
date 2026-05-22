@@ -183,3 +183,7 @@ This version adds a separate due time picker, moves the complete searchable task
 - Fixed native time picker text/icon overlap.
 - Date and time icons are now shown in field labels, not inside the input field.
 - Time remains a real native `input type="time"` control with 5-minute steps.
+
+## Validation and safety update
+
+This version includes inline task-form validation, search validation, login/register checks, server-side action validation, and a browser confirmation before deleting a task. See `VALIDATIONS_DELETE_CONFIRM_FIX.md` for details.

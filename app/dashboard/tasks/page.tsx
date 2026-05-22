@@ -3,7 +3,7 @@ import { auth } from "@/auth";
 import { SearchFilters } from "@/components/SearchFilters";
 import { TaskList } from "@/components/TaskList";
 import { prisma } from "@/lib/prisma";
-import { TaskStatus } from "@prisma/client";
+import { formatZodError, taskSearchSchema } from "@/lib/validators";
 import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
 
@@ -12,12 +12,14 @@ export default async function AllTasksPage({ searchParams }: { searchParams: Pro
   if (!session?.user?.id) redirect("/login");
 
   const params = await searchParams;
-  const q = params.q?.trim() ?? "";
-  const status = params.status ?? "";
+  const parsedSearch = taskSearchSchema.safeParse({ q: params.q ?? "", status: params.status ?? "" });
+  const q = parsedSearch.success ? parsedSearch.data.q : "";
+  const status = parsedSearch.success ? parsedSearch.data.status : "";
+  const searchError = parsedSearch.success ? "" : formatZodError(parsedSearch.error);
 
   const where = {
     ownerId: session.user.id,
-    ...(status ? { status: status as TaskStatus } : {}),
+    ...(status ? { status } : {}),
     ...(q
       ? {
           OR: [
@@ -46,7 +48,7 @@ export default async function AllTasksPage({ searchParams }: { searchParams: Pro
           <ArrowLeft className="h-4 w-4" /> Back to dashboard
         </Link>
       </div>
-      <SearchFilters q={q} status={status} />
+      <SearchFilters q={q} status={status} serverError={searchError} />
       <TaskList tasks={tasks} />
     </section>
   );

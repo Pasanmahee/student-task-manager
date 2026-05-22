@@ -1,15 +1,37 @@
+"use client";
+
 import { deleteTask, updateTaskStatus } from "@/app/dashboard/actions";
-import { Task, TaskStatus } from "@prisma/client";
 import { formatDistanceToNow } from "date-fns";
 import { CheckCircle2, Clock, Trash2 } from "lucide-react";
 
-type TaskItem = Task;
+type TaskItem = {
+  id: string;
+  title: string;
+  description: string | null;
+  course: string | null;
+  dueDate: Date | null;
+  status: "TODO" | "IN_PROGRESS" | "DONE";
+  priority: "LOW" | "MEDIUM" | "HIGH";
+  createdAt: Date;
+  updatedAt: Date;
+  ownerId: string;
+};
+
+const TASK_STATUS = {
+  TODO: "TODO",
+  IN_PROGRESS: "IN_PROGRESS",
+  DONE: "DONE",
+} as const;
 
 const priorityStyles = {
   LOW: "bg-emerald-400/15 text-emerald-200",
   MEDIUM: "bg-amber-400/15 text-amber-200",
   HIGH: "bg-red-400/15 text-red-200",
 };
+
+function confirmDelete(title: string) {
+  return window.confirm(`Delete task "${title}"? This action cannot be undone.`);
+}
 
 export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or change your search." }: { tasks: TaskItem[]; emptyMessage?: string }) {
   if (tasks.length === 0) {
@@ -19,7 +41,8 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
   return (
     <div className="grid gap-3">
       {tasks.map((task) => {
-        const overdue = task.dueDate && task.status !== TaskStatus.DONE && task.dueDate < new Date();
+        const due = task.dueDate ? new Date(task.dueDate) : null;
+        const overdue = due && task.status !== TASK_STATUS.DONE && due < new Date();
         return (
           <article key={task.id} className="card p-4">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
@@ -33,33 +56,35 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                 {task.description && <p className="mt-1.5 max-w-2xl text-sm text-slate-300">{task.description}</p>}
                 <div className="mt-3 flex flex-wrap gap-3 text-sm text-slate-400">
                   {task.course && <span>Course: {task.course}</span>}
-                  {task.dueDate && (
+                  {due && (
                     <span className="inline-flex items-center gap-1">
-                      <Clock className="h-4 w-4" /> Due {formatDistanceToNow(task.dueDate, { addSuffix: true })}
+                      <Clock className="h-4 w-4" /> Due {formatDistanceToNow(due, { addSuffix: true })}
                     </span>
                   )}
                 </div>
               </div>
               <div className="flex flex-wrap gap-2">
-                {task.status !== TaskStatus.DONE && (
+                {task.status !== TASK_STATUS.DONE && (
                   <form action={updateTaskStatus}>
                     <input type="hidden" name="id" value={task.id} />
-                    <input type="hidden" name="status" value={TaskStatus.DONE} />
-                    <button className="btn-muted inline-flex items-center gap-2 text-sm">
+                    <input type="hidden" name="status" value={TASK_STATUS.DONE} />
+                    <button type="submit" className="btn-muted inline-flex items-center gap-2 text-sm">
                       <CheckCircle2 className="h-4 w-4" /> Complete
                     </button>
                   </form>
                 )}
-                {task.status === TaskStatus.TODO && (
+                {task.status === TASK_STATUS.TODO && (
                   <form action={updateTaskStatus}>
                     <input type="hidden" name="id" value={task.id} />
-                    <input type="hidden" name="status" value={TaskStatus.IN_PROGRESS} />
-                    <button className="btn-muted text-sm">Start</button>
+                    <input type="hidden" name="status" value={TASK_STATUS.IN_PROGRESS} />
+                    <button type="submit" className="btn-muted text-sm">Start</button>
                   </form>
                 )}
-                <form action={deleteTask}>
+                <form action={deleteTask} onSubmit={(event) => {
+                  if (!confirmDelete(task.title)) event.preventDefault();
+                }}>
                   <input type="hidden" name="id" value={task.id} />
-                  <button className="btn-muted inline-flex items-center gap-2 text-sm text-red-200">
+                  <button type="submit" className="btn-muted inline-flex items-center gap-2 text-sm text-red-200">
                     <Trash2 className="h-4 w-4" /> Delete
                   </button>
                 </form>
