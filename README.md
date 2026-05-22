@@ -155,3 +155,15 @@ npm run dev
 ```
 
 Next.js 16 deprecates `middleware.ts` in favor of `proxy.ts`. This app intentionally protects dashboard routes inside `app/dashboard/layout.tsx`, so no middleware/proxy file is needed.
+
+## Next.js 16 clean-start note
+
+If you previously extracted an older version of this project into the same folder, delete old Edge files before running:
+
+```bash
+rm -f middleware.ts proxy.ts src/middleware.ts src/proxy.ts
+rm -rf .next
+npm run dev
+```
+
+This final version protects `/dashboard` in `app/dashboard/layout.tsx`, so no middleware/proxy file is required.
