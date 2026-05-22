@@ -33,8 +33,8 @@ export default async function DashboardPage() {
               <h2 className="text-xl font-black text-white">Latest tasks</h2>
               <p className="mt-1 text-sm text-slate-400">Showing only the newest few tasks. Open All Tasks to search and manage the full list.</p>
             </div>
-            <Link href="/dashboard/tasks" className="btn-primary inline-flex items-center justify-center gap-2">
-              View all tasks <ArrowRight className="h-4 w-4" />
+            <Link href="/dashboard/tasks" className="btn-primary inline-flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
+              <span>View all tasks</span> <ArrowRight className="h-4 w-4 shrink-0" />
             </Link>
           </div>
           <TaskList tasks={latestTasks} emptyMessage="No recent tasks yet. Add your first task from the form." />

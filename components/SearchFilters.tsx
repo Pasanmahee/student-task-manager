@@ -1,42 +1,67 @@
 "use client";
 
-import { Search } from "lucide-react";
-import { FormEvent, useState } from "react";
+import { Search, X } from "lucide-react";
+import { FormEvent, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
 
-const VALID_STATUSES = ["", "TODO", "IN_PROGRESS", "DONE"];
+const VALID_STATUSES = ["", "TODO", "IN_PROGRESS", "DONE"] as const;
 
-export function SearchFilters({ q, status, serverError = "" }: { q: string; status: string; serverError?: string }) {
+type SearchFiltersProps = {
+  q: string;
+  status: string;
+  serverError?: string;
+};
+
+export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProps) {
+  const router = useRouter();
+  const [query, setQuery] = useState(q ?? "");
+  const [selectedStatus, setSelectedStatus] = useState(status ?? "");
   const [error, setError] = useState(serverError);
 
-  function validateSearch(event: FormEvent<HTMLFormElement>) {
-    const formData = new FormData(event.currentTarget);
-    const query = String(formData.get("q") ?? "").trim();
-    const selectedStatus = String(formData.get("status") ?? "");
+  const hasActiveFilter = useMemo(() => query.trim().length > 0 || selectedStatus.length > 0, [query, selectedStatus]);
 
-    if (query.length > 80) {
-      event.preventDefault();
+  function submitSearch(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const cleanQuery = query.trim();
+
+    if (cleanQuery.length > 80) {
       setError("Search text must be 80 characters or fewer.");
       return;
     }
 
-    if (!VALID_STATUSES.includes(selectedStatus)) {
-      event.preventDefault();
+    if (!VALID_STATUSES.includes(selectedStatus as (typeof VALID_STATUSES)[number])) {
       setError("Choose a valid task status.");
       return;
     }
 
+    const params = new URLSearchParams();
+    if (cleanQuery) params.set("q", cleanQuery);
+    if (selectedStatus) params.set("status", selectedStatus);
+
     setError("");
+    router.push(params.toString() ? `/dashboard/tasks?${params.toString()}` : "/dashboard/tasks");
+    router.refresh();
+  }
+
+  function clearFilters() {
+    setQuery("");
+    setSelectedStatus("");
+    setError("");
+    router.push("/dashboard/tasks");
+    router.refresh();
   }
 
   return (
-    <form onSubmit={validateSearch} className="card mb-5 grid gap-3 p-3 md:grid-cols-[minmax(0,1fr)_190px_auto] md:items-center" noValidate>
+    <form onSubmit={submitSearch} className="card mb-5 grid gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_190px_auto_auto] lg:items-center" noValidate>
       <label className="block min-w-0">
         <span className="sr-only">Search tasks</span>
         <div className="search-shell">
           <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
           <input
             name="q"
-            defaultValue={q}
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
             className="search-input"
             placeholder="Search by title, description, or course"
             aria-label="Search tasks"
@@ -44,14 +69,29 @@ export function SearchFilters({ q, status, serverError = "" }: { q: string; stat
           />
         </div>
       </label>
-      <select name="status" defaultValue={status} className="input" aria-label="Filter by status">
+
+      <select
+        name="status"
+        value={selectedStatus}
+        onChange={(event) => setSelectedStatus(event.target.value)}
+        className="input"
+        aria-label="Filter by status"
+      >
         <option value="">All statuses</option>
         <option value="TODO">To do</option>
         <option value="IN_PROGRESS">In progress</option>
         <option value="DONE">Done</option>
       </select>
-      <button className="btn-primary">Search</button>
-      {error && <p className="rounded-xl bg-red-500/15 p-3 text-sm font-semibold text-red-200 md:col-span-3">{error}</p>}
+
+      <button type="submit" className="btn-primary whitespace-nowrap">Search</button>
+
+      {hasActiveFilter && (
+        <button type="button" onClick={clearFilters} className="btn-muted inline-flex items-center justify-center gap-2 whitespace-nowrap">
+          <X className="h-4 w-4" /> Clear
+        </button>
+      )}
+
+      {error && <p className="rounded-xl bg-red-500/15 p-3 text-sm font-semibold text-red-200 lg:col-span-4">{error}</p>}
     </form>
   );
 }

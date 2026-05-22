@@ -3,9 +3,12 @@ import { auth } from "@/auth";
 import { SearchFilters } from "@/components/SearchFilters";
 import { TaskList } from "@/components/TaskList";
 import { prisma } from "@/lib/prisma";
+import { TaskStatus } from "@prisma/client";
 import { formatZodError, taskSearchSchema } from "@/lib/validators";
 import { ArrowLeft } from "lucide-react";
 import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
 
 export default async function AllTasksPage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string }> }) {
   const session = await auth();
@@ -19,7 +22,7 @@ export default async function AllTasksPage({ searchParams }: { searchParams: Pro
 
   const where = {
     ownerId: session.user.id,
-    ...(status ? { status } : {}),
+    ...(status ? { status: status as TaskStatus } : {}),
     ...(q
       ? {
           OR: [
