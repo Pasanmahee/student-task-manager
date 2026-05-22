@@ -24,13 +24,13 @@ export default async function DashboardPage() {
   return (
     <div>
       <StatsCards stats={getTaskStats(allTasks)} />
-      <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+      <div className="grid gap-5 lg:grid-cols-[0.9fr_1.1fr]">
         <TaskForm />
         <section>
-          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">Dashboard preview</p>
-              <h2 className="text-2xl font-black text-white">Latest tasks</h2>
+              <h2 className="text-xl font-black text-white">Latest tasks</h2>
               <p className="mt-1 text-sm text-slate-400">Showing only the newest few tasks. Open All Tasks to search and manage the full list.</p>
             </div>
             <Link href="/dashboard/tasks" className="btn-primary inline-flex items-center justify-center gap-2">

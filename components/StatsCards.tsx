@@ -7,11 +7,11 @@ export function StatsCards({ stats }: { stats: { total: number; todo: number; in
   ] as const;
 
   return (
-    <section className="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+    <section className="mb-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
       {cards.map(([label, value]) => (
-        <div key={label} className="card p-5">
+        <div key={label} className="card p-4">
           <p className="text-sm text-slate-400">{label}</p>
-          <p className="mt-2 text-4xl font-black text-white">{value}</p>
+          <p className="mt-1 text-3xl font-black text-white">{value}</p>
         </div>
       ))}
     </section>

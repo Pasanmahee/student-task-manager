@@ -12,7 +12,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
   });
 
   return (
-    <main className="min-h-screen px-5 py-6 md:px-8">
+    <main className="min-h-screen px-4 py-5 md:px-7">
       <div className="mx-auto max-w-7xl">
         <DashboardNav userName={session.user.name ?? "Student"} unreadCount={unreadCount} />
         {children}

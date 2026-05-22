@@ -36,10 +36,10 @@ export default async function AllTasksPage({ searchParams }: { searchParams: Pro
 
   return (
     <section>
-      <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">Task workspace</p>
-          <h1 className="text-3xl font-black text-white">All tasks</h1>
+          <h1 className="text-2xl font-black text-white">All tasks</h1>
           <p className="mt-1 text-slate-400">Search, filter, complete, start, or delete every task from one page.</p>
         </div>
         <Link href="/dashboard" className="btn-muted inline-flex items-center justify-center gap-2">

@@ -176,3 +176,10 @@ This final version protects `/dashboard` in `app/dashboard/layout.tsx`, so no mi
 ## Latest update
 
 This version adds a separate due time picker, moves the complete searchable task list to `/dashboard/tasks`, keeps only the newest four tasks on the main dashboard, fixes the search icon alignment/overflow issue, and expands the seed data with classroom-friendly sample tasks.
+
+
+## Latest UI fix
+
+- Fixed native time picker text/icon overlap.
+- Date and time icons are now shown in field labels, not inside the input field.
+- Time remains a real native `input type="time"` control with 5-minute steps.

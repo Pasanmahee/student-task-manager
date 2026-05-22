@@ -4,12 +4,12 @@ import { signOut } from "@/auth";
 
 export function DashboardNav({ userName, unreadCount }: { userName: string; unreadCount: number }) {
   return (
-    <header className="card mb-6 flex flex-col gap-4 p-4 md:flex-row md:items-center md:justify-between">
+    <header className="card mb-5 flex flex-col gap-3 p-4 md:flex-row md:items-center md:justify-between">
       <div>
         <p className="text-sm text-slate-400">Logged in as</p>
-        <h1 className="text-2xl font-black text-white">{userName}</h1>
+        <h1 className="text-xl font-black text-white">{userName}</h1>
       </div>
-      <nav className="flex flex-wrap items-center gap-3">
+      <nav className="flex flex-wrap items-center gap-2">
         <Link href="/dashboard" className="btn-muted inline-flex items-center gap-2">
           <LayoutDashboard className="h-4 w-4" /> Dashboard
         </Link>
