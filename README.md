@@ -55,6 +55,8 @@ For Supabase + Prisma, use the **pooler/Supavisor URL** for `DATABASE_URL` and t
 
 ## 3. Setup database
 
+`npm install` runs `prisma generate` automatically through the `postinstall` script. If you already installed dependencies before adding your `.env`, run it manually once.
+
 ```bash
 npm run db:generate
 npm run db:migrate
@@ -73,6 +75,14 @@ Password: Student@123
 ```bash
 npm run dev
 ```
+
+If you see `Module not found: Can't resolve .prisma/client/default`, run:
+
+```bash
+npm run db:generate
+```
+
+This means Prisma Client has not been generated inside `node_modules` yet.
 
 Open: `http://localhost:3000`
 
@@ -127,4 +137,4 @@ npm run db:deploy
 
 ## Credibility notes
 
-This demo follows official Next.js App Router conventions, Prisma’s Next.js/PostgreSQL workflow, and Supabase’s recommendation to use connection pooling/Supavisor for serverless database connections.
+This demo follows official Next.js App Router conventions, Prisma’s Next.js/PostgreSQL workflow, and Supabase’s recommendation to use connection pooling/Supavisor for serverless database connections. The dashboard is protected inside the server layout instead of `middleware.ts` because Next.js 16 renamed middleware to Proxy, and importing Prisma/Auth logic into request-level proxy code can cause runtime and client-generation issues during local demos.
