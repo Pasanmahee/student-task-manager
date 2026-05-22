@@ -230,7 +230,7 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
         return (
           <article key={task.id} className={`rounded-lg border bg-white px-4 py-3 shadow-sm transition ${isEditing ? "border-blue-400 ring-2 ring-blue-100" : "border-blue-100"}`}>
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
-              <div>
+              <div className="min-w-0 flex-1">
                 <div className="mb-2 flex flex-wrap gap-2">
                   <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${priorityStyles[task.priority]}`}>
                     {task.priority === "HIGH" && <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -258,8 +258,8 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                   )}
                 </div>
               </div>
-              <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={() => setEditingTaskId(isEditing ? null : task.id)} className={`inline-flex cursor-pointer items-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition ${isEditing ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700" : "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"}`}>
+              <div className="flex w-full flex-wrap items-center gap-2 md:w-auto md:min-w-[320px] md:shrink-0 md:justify-end md:[&>form]:inline-flex">
+                <button type="button" onClick={() => setEditingTaskId(isEditing ? null : task.id)} className={`inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-2 rounded-lg border px-3 py-2 text-sm font-medium transition ${isEditing ? "border-blue-600 bg-blue-600 text-white hover:bg-blue-700" : "border-blue-200 bg-blue-50 text-blue-700 hover:bg-blue-100"}`}>
                   <Pencil className="h-4 w-4" aria-hidden="true" /> {isEditing ? "Editing" : "Edit"}
                 </button>
 
@@ -267,7 +267,7 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                   <form action={updateTaskStatus}>
                     <input type="hidden" name="id" value={task.id} />
                     <input type="hidden" name="status" value={TASK_STATUS.DONE} />
-                    <ActionButton pendingText="Completing..." className="inline-flex items-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100">
+                    <ActionButton pendingText="Completing..." className="inline-flex min-w-[112px] items-center justify-center gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm font-medium text-emerald-700 transition hover:bg-emerald-100">
                       <CheckCircle2 className="h-4 w-4" /> Complete
                     </ActionButton>
                   </form>
@@ -276,14 +276,14 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                   <form action={updateTaskStatus}>
                     <input type="hidden" name="id" value={task.id} />
                     <input type="hidden" name="status" value={TASK_STATUS.IN_PROGRESS} />
-                    <ActionButton pendingText="Starting..." className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100">
+                    <ActionButton pendingText="Starting..." className="inline-flex min-w-[92px] items-center justify-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100">
                       <PlayCircle className="h-4 w-4" /> Start
                     </ActionButton>
                   </form>
                 )}
                 <form action={deleteTask} onSubmit={(event) => { if (!confirmDelete(task.title)) event.preventDefault(); }}>
                   <input type="hidden" name="id" value={task.id} />
-                  <ActionButton pendingText="Deleting..." className="inline-flex items-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100">
+                  <ActionButton pendingText="Deleting..." className="inline-flex min-w-[92px] items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100">
                     <Trash2 className="h-4 w-4" /> Delete
                   </ActionButton>
                 </form>
