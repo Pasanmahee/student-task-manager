@@ -75,10 +75,6 @@ const statusStyles = {
   DONE: "border-emerald-200 bg-emerald-50 text-emerald-700",
 };
 
-function confirmDelete(title: string) {
-  return window.confirm(`Delete task "${title}"? This action cannot be undone.`);
-}
-
 function toDateValue(date: Date | null) {
   if (!date) return "";
   const parsed = new Date(date);
@@ -118,6 +114,81 @@ function ActionButton({ children, pendingText, className }: { children: ReactNod
       {pending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : null}
       {pending ? pendingText : children}
     </button>
+  );
+}
+
+type DeleteModalTask = Pick<TaskItem, "id" | "title" | "course" | "status" | "priority">;
+
+function DeleteTaskModal({ task, onClose }: { task: DeleteModalTask | null; onClose: () => void }) {
+  useEffect(() => {
+    if (!task) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [onClose, task]);
+
+  if (!task) return null;
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center px-4 py-6" role="dialog" aria-modal="true" aria-labelledby="delete-task-title">
+      <button
+        type="button"
+        aria-label="Close delete confirmation"
+        onClick={onClose}
+        className="absolute inset-0 cursor-pointer bg-slate-950/45"
+      />
+      <div className="relative w-full max-w-md rounded-2xl border border-rose-100 bg-white p-5 shadow-2xl">
+        <div className="flex items-start gap-3">
+          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-rose-50 text-rose-700">
+            <Trash2 className="h-5 w-5" aria-hidden="true" />
+          </div>
+          <div className="min-w-0 flex-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-700">Delete task</p>
+            <h3 id="delete-task-title" className="mt-1 text-lg font-semibold text-gray-950">
+              Delete “{task.title}”?
+            </h3>
+            <p className="mt-2 text-sm leading-6 text-gray-600">
+              This task will be permanently removed from your list. This action cannot be undone.
+            </p>
+          </div>
+        </div>
+
+        <div className="mt-4 rounded-xl border border-gray-100 bg-gray-50 p-3">
+          <div className="flex flex-wrap gap-2">
+            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${priorityStyles[task.priority]}`}>{task.priority}</span>
+            <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusStyles[task.status]}`}>{task.status.replace("_", " ")}</span>
+          </div>
+          {task.course && <p className="mt-2 text-sm text-gray-600">Course: <span className="font-medium text-gray-900">{task.course}</span></p>}
+        </div>
+
+        <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+          <button
+            type="button"
+            onClick={onClose}
+            className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-200 bg-white px-4 py-2.5 text-sm font-medium text-gray-700 transition hover:bg-gray-50"
+          >
+            <XCircle className="h-4 w-4" aria-hidden="true" />
+            Cancel
+          </button>
+          <form action={deleteTask}>
+            <input type="hidden" name="id" value={task.id} />
+            <ActionButton pendingText="Deleting..." className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-rose-600 bg-rose-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-rose-700 sm:w-auto">
+              <Trash2 className="h-4 w-4" aria-hidden="true" />
+              Delete task
+            </ActionButton>
+          </form>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -216,13 +287,15 @@ function EditTaskForm({ task, onCancel, onSaved }: { task: TaskItem; onCancel: (
 
 export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or change your search." }: { tasks: TaskItem[]; emptyMessage?: string }) {
   const [editingTaskId, setEditingTaskId] = useState<string | null>(null);
+  const [deleteTaskModal, setDeleteTaskModal] = useState<DeleteModalTask | null>(null);
 
   if (tasks.length === 0) {
     return <div className="card border-blue-100 bg-blue-50 p-5 text-center text-blue-800">{emptyMessage}</div>;
   }
 
   return (
-    <div className="grid gap-3">
+    <>
+      <div className="grid gap-3">
       {tasks.map((task) => {
         const due = task.dueDate ? new Date(task.dueDate) : null;
         const overdue = due && task.status !== TASK_STATUS.DONE && due < new Date();
@@ -281,12 +354,13 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                     </ActionButton>
                   </form>
                 )}
-                <form action={deleteTask} onSubmit={(event) => { if (!confirmDelete(task.title)) event.preventDefault(); }}>
-                  <input type="hidden" name="id" value={task.id} />
-                  <ActionButton pendingText="Deleting..." className="inline-flex min-w-[92px] items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100">
-                    <Trash2 className="h-4 w-4" /> Delete
-                  </ActionButton>
-                </form>
+                <button
+                  type="button"
+                  onClick={() => setDeleteTaskModal({ id: task.id, title: task.title, course: task.course, status: task.status, priority: task.priority })}
+                  className="inline-flex min-w-[92px] cursor-pointer items-center justify-center gap-2 rounded-lg border border-rose-200 bg-rose-50 px-3 py-2 text-sm font-medium text-rose-700 transition hover:bg-rose-100"
+                >
+                  <Trash2 className="h-4 w-4" aria-hidden="true" /> Delete
+                </button>
               </div>
             </div>
 
@@ -294,6 +368,8 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
           </article>
         );
       })}
-    </div>
+      </div>
+      <DeleteTaskModal task={deleteTaskModal} onClose={() => setDeleteTaskModal(null)} />
+    </>
   );
 }
