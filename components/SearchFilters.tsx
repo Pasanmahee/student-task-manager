@@ -1,7 +1,7 @@
 "use client";
 
-import { Search, X } from "lucide-react";
-import { FormEvent, useMemo, useState } from "react";
+import { Loader2, Search, X } from "lucide-react";
+import { FormEvent, useMemo, useState, useTransition } from "react";
 import { useRouter } from "next/navigation";
 
 const VALID_STATUSES = ["", "TODO", "IN_PROGRESS", "DONE"] as const;
@@ -17,6 +17,7 @@ export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProp
   const [query, setQuery] = useState(q ?? "");
   const [selectedStatus, setSelectedStatus] = useState(status ?? "");
   const [error, setError] = useState(serverError);
+  const [isPending, startTransition] = useTransition();
 
   const hasActiveFilter = useMemo(() => query.trim().length > 0 || selectedStatus.length > 0, [query, selectedStatus]);
 
@@ -40,16 +41,20 @@ export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProp
     if (selectedStatus) params.set("status", selectedStatus);
 
     setError("");
-    router.push(params.toString() ? `/dashboard/tasks?${params.toString()}` : "/dashboard/tasks");
-    router.refresh();
+    startTransition(() => {
+      router.push(params.toString() ? `/dashboard/tasks?${params.toString()}` : "/dashboard/tasks");
+      router.refresh();
+    });
   }
 
   function clearFilters() {
     setQuery("");
     setSelectedStatus("");
     setError("");
-    router.push("/dashboard/tasks");
-    router.refresh();
+    startTransition(() => {
+      router.push("/dashboard/tasks");
+      router.refresh();
+    });
   }
 
   return (
@@ -83,10 +88,13 @@ export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProp
         <option value="DONE">Done</option>
       </select>
 
-      <button type="submit" className="btn-primary whitespace-nowrap">Search</button>
+      <button type="submit" disabled={isPending} className="btn-primary inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60">
+        {isPending ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> : <Search className="h-4 w-4" aria-hidden="true" />}
+        {isPending ? "Searching..." : "Search"}
+      </button>
 
       {hasActiveFilter && (
-        <button type="button" onClick={clearFilters} className="btn-muted inline-flex items-center justify-center gap-2 whitespace-nowrap">
+        <button type="button" onClick={clearFilters} disabled={isPending} className="btn-muted inline-flex items-center justify-center gap-2 whitespace-nowrap disabled:cursor-not-allowed disabled:opacity-60">
           <X className="h-4 w-4" /> Clear
         </button>
       )}

@@ -2,7 +2,7 @@
 
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { fieldErrors, taskIdSchema, taskSchema, updateTaskStatusSchema } from "@/lib/validators";
+import { fieldErrors, taskIdSchema, taskSchema, updateTaskSchema, updateTaskStatusSchema } from "@/lib/validators";
 import { TaskStatus } from "@prisma/client";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
@@ -78,6 +78,61 @@ export async function createTask(_prevState: TaskFormState, formData: FormData):
   return {
     ok: true,
     message: `Task added: ${task.title}`,
+    errors: {},
+    values: {},
+  };
+}
+
+
+export async function updateTask(_prevState: TaskFormState, formData: FormData): Promise<TaskFormState> {
+  const userId = await getUserId();
+  const values = {
+    id: String(formData.get("id") ?? ""),
+    ...formDataToValues(formData),
+  };
+
+  const parsed = updateTaskSchema.safeParse(values);
+
+  if (!parsed.success) {
+    return {
+      ok: false,
+      message: "Please fix the highlighted fields before saving.",
+      errors: fieldErrors(parsed.error),
+      values,
+    };
+  }
+
+  const dueDate = parsed.data.dueDate
+    ? new Date(`${parsed.data.dueDate}T${parsed.data.dueTime || "23:59"}`)
+    : null;
+
+  const task = await prisma.task.update({
+    where: { id: parsed.data.id, ownerId: userId },
+    data: {
+      title: parsed.data.title,
+      description: parsed.data.description || null,
+      course: parsed.data.course || null,
+      status: parsed.data.status,
+      priority: parsed.data.priority,
+      dueDate,
+    },
+  });
+
+  await prisma.notification.create({
+    data: {
+      userId,
+      title: "Task updated",
+      message: `Task details saved: ${task.title}`,
+      type: "SYSTEM",
+    },
+  });
+
+  revalidatePath("/dashboard");
+  revalidatePath("/dashboard/tasks");
+
+  return {
+    ok: true,
+    message: `Task saved: ${task.title}`,
     errors: {},
     values: {},
   };

@@ -122,6 +122,8 @@ export const taskIdSchema = z.object({
   id: z.string().trim().min(1, "Task ID is required"),
 });
 
+export const updateTaskSchema = taskIdSchema.and(taskSchema);
+
 export const updateTaskStatusSchema = taskIdSchema.extend({
   status: z.nativeEnum(TaskStatus),
 });
