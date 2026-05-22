@@ -32,12 +32,13 @@ export const registerSchema = z.object({
     .max(72, "Password must be 72 characters or fewer")
     .regex(/[A-Z]/, "Password must include at least one uppercase letter")
     .regex(/[a-z]/, "Password must include at least one lowercase letter")
-    .regex(/[0-9]/, "Password must include at least one number"),
+    .regex(/[0-9]/, "Password must include at least one number")
+    .regex(/[^A-Za-z0-9]/, "Password must include at least one symbol"),
 });
 
 export const loginSchema = z.object({
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
-  password: z.string().min(1, "Password is required"),
+  password: z.string().min(8, "Password must be at least 8 characters").max(72, "Password must be 72 characters or fewer"),
 });
 
 export const taskSchema = z
