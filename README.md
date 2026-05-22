@@ -1,0 +1,130 @@
+# Student Task Manager
+
+A presentation-ready live demo project for teaching **modern full stack development** to university students.
+
+## Stack
+
+- **Next.js App Router + TypeScript**
+- **Tailwind CSS**
+- **Supabase PostgreSQL**
+- **Prisma ORM**
+- **Auth.js / NextAuth credentials login**
+- **Vercel deployment**
+- **Vitest unit tests + Playwright E2E starter**
+
+## Features
+
+- Register and login pages
+- Protected dashboard
+- Task CRUD
+- Search tasks by title, description, course, and status
+- Priority, due dates, completion status
+- Notification center for task reminders and system messages
+- Browser notification permission helper
+- Responsive UI for classroom demo
+- Seed data
+- Validation with Zod
+- Tests
+- Deployment guide for Vercel + Supabase
+
+## 1. Install
+
+```bash
+npm install
+```
+
+## 2. Environment setup
+
+Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+Fill these values:
+
+```env
+DATABASE_URL="postgresql://postgres:[PASSWORD]@[HOST]:6543/postgres?pgbouncer=true&connection_limit=1"
+DIRECT_URL="postgresql://postgres:[PASSWORD]@[HOST]:5432/postgres"
+AUTH_SECRET="generate-a-long-random-secret"
+AUTH_URL="http://localhost:3000"
+NEXT_PUBLIC_APP_NAME="Student Task Manager"
+```
+
+For Supabase + Prisma, use the **pooler/Supavisor URL** for `DATABASE_URL` and the direct database URL for `DIRECT_URL`.
+
+## 3. Setup database
+
+```bash
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+```
+
+Seed login:
+
+```txt
+Email: demo@student.local
+Password: Student@123
+```
+
+## 4. Run locally
+
+```bash
+npm run dev
+```
+
+Open: `http://localhost:3000`
+
+## 5. Run tests
+
+```bash
+npm run test
+npm run typecheck
+```
+
+Optional E2E:
+
+```bash
+npx playwright install
+npm run test:e2e
+```
+
+## 6. Deploy to Vercel + Supabase
+
+1. Create a Supabase project.
+2. Copy the database connection strings.
+3. Create a Vercel project from this GitHub repository.
+4. Add environment variables in Vercel:
+   - `DATABASE_URL`
+   - `DIRECT_URL`
+   - `AUTH_SECRET`
+   - `AUTH_URL=https://your-vercel-domain.vercel.app`
+   - `NEXT_PUBLIC_APP_NAME=Student Task Manager`
+5. Set Vercel build command:
+
+```bash
+npm run build
+```
+
+6. Run production migrations before/inside deployment:
+
+```bash
+npm run db:deploy
+```
+
+## Teaching flow
+
+1. Show architecture: browser → Next.js UI → API/server actions → Prisma → Supabase PostgreSQL.
+2. Register a user.
+3. Create tasks with different priorities and due dates.
+4. Search/filter tasks.
+5. Mark tasks complete.
+6. Open notifications.
+7. Show database models in `prisma/schema.prisma`.
+8. Show tests and explain why testing matters.
+9. Explain Vercel deployment and Supabase connection pooling.
+
+## Credibility notes
+
+This demo follows official Next.js App Router conventions, Prisma’s Next.js/PostgreSQL workflow, and Supabase’s recommendation to use connection pooling/Supavisor for serverless database connections.

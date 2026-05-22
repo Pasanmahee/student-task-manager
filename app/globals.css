@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #06111f;
+  --foreground: #eef6ff;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(circle at top left, rgba(56, 189, 248, 0.24), transparent 28rem),
+    radial-gradient(circle at bottom right, rgba(168, 85, 247, 0.20), transparent 26rem),
+    var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+a { color: inherit; }
+
+.input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  padding: 0.85rem 1rem;
+  color: white;
+  outline: none;
+}
+.input:focus {
+  border-color: rgba(56, 189, 248, 0.85);
+  box-shadow: 0 0 0 4px rgba(56, 189, 248, 0.12);
+}
+.btn-primary {
+  border-radius: 1rem;
+  background: linear-gradient(135deg, #38bdf8, #8b5cf6);
+  padding: 0.85rem 1.1rem;
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 18px 40px rgba(56, 189, 248, 0.20);
+}
+.btn-muted {
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.28);
+  background: rgba(15, 23, 42, 0.72);
+  padding: 0.85rem 1.1rem;
+  color: white;
+  font-weight: 700;
+}
+.card {
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(18px);
+  border-radius: 1.5rem;
+  box-shadow: 0 20px 80px rgba(0, 0, 0, 0.18);
+}
