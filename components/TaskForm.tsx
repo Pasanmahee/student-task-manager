@@ -1,6 +1,6 @@
 import { createTask } from "@/app/dashboard/actions";
 import { TaskPriority, TaskStatus } from "@prisma/client";
-import { PlusCircle } from "lucide-react";
+import { CalendarDays, Clock3, PlusCircle } from "lucide-react";
 
 export function TaskForm() {
   return (
@@ -9,7 +9,17 @@ export function TaskForm() {
       <div className="grid gap-4 md:grid-cols-2">
         <input name="title" className="input md:col-span-2" placeholder="Task title" required />
         <input name="course" className="input" placeholder="Course / module" />
-        <input name="dueDate" type="datetime-local" className="input" />
+
+        <label className="relative block">
+          <CalendarDays className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <input name="dueDate" type="date" className="input pl-12" aria-label="Due date" />
+        </label>
+
+        <label className="relative block">
+          <Clock3 className="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+          <input name="dueTime" type="time" className="input pl-12" aria-label="Due time" />
+        </label>
+
         <select name="priority" className="input" defaultValue={TaskPriority.MEDIUM}>
           <option value={TaskPriority.LOW}>Low priority</option>
           <option value={TaskPriority.MEDIUM}>Medium priority</option>

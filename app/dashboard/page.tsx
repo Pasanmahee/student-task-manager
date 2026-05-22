@@ -1,37 +1,23 @@
+import Link from "next/link";
 import { auth } from "@/auth";
-import { SearchFilters } from "@/components/SearchFilters";
 import { StatsCards } from "@/components/StatsCards";
 import { TaskForm } from "@/components/TaskForm";
 import { TaskList } from "@/components/TaskList";
 import { prisma } from "@/lib/prisma";
 import { getTaskStats } from "@/lib/tasks";
-import { TaskStatus } from "@prisma/client";
+import { ArrowRight } from "lucide-react";
 import { redirect } from "next/navigation";
 
-export default async function DashboardPage({ searchParams }: { searchParams: Promise<{ q?: string; status?: string }> }) {
+export default async function DashboardPage() {
   const session = await auth();
   if (!session?.user?.id) redirect("/login");
 
-  const params = await searchParams;
-  const q = params.q?.trim() ?? "";
-  const status = params.status ?? "";
-
-  const where = {
-    ownerId: session.user.id,
-    ...(status ? { status: status as TaskStatus } : {}),
-    ...(q
-      ? {
-          OR: [
-            { title: { contains: q, mode: "insensitive" as const } },
-            { description: { contains: q, mode: "insensitive" as const } },
-            { course: { contains: q, mode: "insensitive" as const } },
-          ],
-        }
-      : {}),
-  };
-
-  const [tasks, allTasks] = await Promise.all([
-    prisma.task.findMany({ where, orderBy: [{ status: "asc" }, { dueDate: "asc" }, { createdAt: "desc" }] }),
+  const [latestTasks, allTasks] = await Promise.all([
+    prisma.task.findMany({
+      where: { ownerId: session.user.id },
+      orderBy: [{ createdAt: "desc" }],
+      take: 4,
+    }),
     prisma.task.findMany({ where: { ownerId: session.user.id }, select: { status: true } }),
   ]);
 
@@ -41,8 +27,17 @@ export default async function DashboardPage({ searchParams }: { searchParams: Pr
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
         <TaskForm />
         <section>
-          <SearchFilters q={q} status={status} />
-          <TaskList tasks={tasks} />
+          <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">Dashboard preview</p>
+              <h2 className="text-2xl font-black text-white">Latest tasks</h2>
+              <p className="mt-1 text-sm text-slate-400">Showing only the newest few tasks. Open All Tasks to search and manage the full list.</p>
+            </div>
+            <Link href="/dashboard/tasks" className="btn-primary inline-flex items-center justify-center gap-2">
+              View all tasks <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          <TaskList tasks={latestTasks} emptyMessage="No recent tasks yet. Add your first task from the form." />
         </section>
       </div>
     </div>

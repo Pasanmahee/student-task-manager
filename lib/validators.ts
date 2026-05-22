@@ -19,6 +19,7 @@ export const taskSchema = z.object({
   status: z.nativeEnum(TaskStatus).default(TaskStatus.TODO),
   priority: z.nativeEnum(TaskPriority).default(TaskPriority.MEDIUM),
   dueDate: z.string().optional().or(z.literal("")),
+  dueTime: z.string().optional().or(z.literal("")),
 });
 
 export const taskSearchSchema = z.object({

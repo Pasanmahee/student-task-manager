@@ -16,6 +16,10 @@ async function getUserId() {
 export async function createTask(formData: FormData) {
   const userId = await getUserId();
   const parsed = taskSchema.parse(Object.fromEntries(formData));
+  const dueDate = parsed.dueDate
+    ? new Date(`${parsed.dueDate}T${parsed.dueTime || "23:59"}`)
+    : null;
+
   const task = await prisma.task.create({
     data: {
       title: parsed.title,
@@ -23,7 +27,7 @@ export async function createTask(formData: FormData) {
       course: parsed.course || null,
       status: parsed.status,
       priority: parsed.priority,
-      dueDate: parsed.dueDate ? new Date(parsed.dueDate) : null,
+      dueDate,
       ownerId: userId,
     },
   });
@@ -38,6 +42,7 @@ export async function createTask(formData: FormData) {
   });
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/tasks");
 }
 
 export async function updateTaskStatus(formData: FormData) {
@@ -62,6 +67,7 @@ export async function updateTaskStatus(formData: FormData) {
   }
 
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/tasks");
 }
 
 export async function deleteTask(formData: FormData) {
@@ -69,6 +75,7 @@ export async function deleteTask(formData: FormData) {
   const id = String(formData.get("id"));
   await prisma.task.delete({ where: { id, ownerId: userId } });
   revalidatePath("/dashboard");
+  revalidatePath("/dashboard/tasks");
 }
 
 export async function markNotificationRead(formData: FormData) {

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Bell, LayoutDashboard, LogOut } from "lucide-react";
+import { Bell, LayoutDashboard, ListChecks, LogOut } from "lucide-react";
 import { signOut } from "@/auth";
 
 export function DashboardNav({ userName, unreadCount }: { userName: string; unreadCount: number }) {
@@ -12,6 +12,9 @@ export function DashboardNav({ userName, unreadCount }: { userName: string; unre
       <nav className="flex flex-wrap items-center gap-3">
         <Link href="/dashboard" className="btn-muted inline-flex items-center gap-2">
           <LayoutDashboard className="h-4 w-4" /> Dashboard
+        </Link>
+        <Link href="/dashboard/tasks" className="btn-muted inline-flex items-center gap-2">
+          <ListChecks className="h-4 w-4" /> All Tasks
         </Link>
         <Link href="/dashboard/notifications" className="btn-muted inline-flex items-center gap-2">
           <Bell className="h-4 w-4" /> Notifications

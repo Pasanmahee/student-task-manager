@@ -11,9 +11,9 @@ const priorityStyles = {
   HIGH: "bg-red-400/15 text-red-200",
 };
 
-export function TaskList({ tasks }: { tasks: TaskItem[] }) {
+export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or change your search." }: { tasks: TaskItem[]; emptyMessage?: string }) {
   if (tasks.length === 0) {
-    return <div className="card p-8 text-center text-slate-300">No tasks found. Add a task or change your search.</div>;
+    return <div className="card p-8 text-center text-slate-300">{emptyMessage}</div>;
   }
 
   return (

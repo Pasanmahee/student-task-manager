@@ -19,8 +19,11 @@ A presentation-ready live demo project for teaching **modern full stack developm
 
 - Register and login pages
 - Protected dashboard
+- Dashboard preview showing only the latest few tasks
+- Separate **All Tasks** page for the full task list
 - Task CRUD
 - Search tasks by title, description, course, and status
+- Separate date picker and time picker for due dates
 - Priority, due dates, completion status
 - Notification center for task reminders and system messages
 - Browser notification permission helper
@@ -130,13 +133,14 @@ npm run db:deploy
 
 1. Show architecture: browser → Next.js UI → API/server actions → Prisma → Supabase PostgreSQL.
 2. Register a user.
-3. Create tasks with different priorities and due dates.
-4. Search/filter tasks.
-5. Mark tasks complete.
-6. Open notifications.
-7. Show database models in `prisma/schema.prisma`.
-8. Show tests and explain why testing matters.
-9. Explain Vercel deployment and Supabase connection pooling.
+3. Create tasks with different priorities, due dates, and due times.
+4. Explain why the dashboard shows only the latest few tasks.
+5. Open **All Tasks** and search/filter the full list.
+6. Mark tasks complete.
+7. Open notifications.
+8. Show database models in `prisma/schema.prisma`.
+9. Show tests and explain why testing matters.
+10. Explain Vercel deployment and Supabase connection pooling.
 
 ## Credibility notes
 
@@ -167,3 +171,8 @@ npm run dev
 ```
 
 This final version protects `/dashboard` in `app/dashboard/layout.tsx`, so no middleware/proxy file is required.
+
+
+## Latest update
+
+This version adds a separate due time picker, moves the complete searchable task list to `/dashboard/tasks`, keeps only the newest four tasks on the main dashboard, fixes the search icon alignment/overflow issue, and expands the seed data with classroom-friendly sample tasks.

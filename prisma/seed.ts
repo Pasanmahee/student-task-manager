@@ -32,21 +32,41 @@ async function main() {
     },
   });
 
+  await prisma.task.deleteMany({ where: { ownerId: demo.id } });
+
   await prisma.task.createMany({
     data: [
       {
         ownerId: demo.id,
-        title: "Prepare full stack presentation",
-        description: "Create slides and a short live demo for the university session.",
-        course: "Web Development",
-        status: TaskStatus.IN_PROGRESS,
+        title: "Complete React Components",
+        description: "Build reusable UI components for the dashboard, task cards, and forms.",
+        course: "JS",
+        status: TaskStatus.DONE,
         priority: TaskPriority.HIGH,
-        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2),
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 7),
       },
       {
         ownerId: demo.id,
-        title: "Revise database normalization",
-        description: "Review 1NF, 2NF, 3NF and real examples.",
+        title: "Test Login and Register Flow",
+        description: "Check whether new students can register, log in, and access the protected dashboard.",
+        course: "Authentication",
+        status: TaskStatus.IN_PROGRESS,
+        priority: TaskPriority.HIGH,
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 2 + 1000 * 60 * 30),
+      },
+      {
+        ownerId: demo.id,
+        title: "Deploy Project to Vercel",
+        description: "Connect the GitHub repo, add environment variables, and deploy with Supabase PostgreSQL.",
+        course: "Cloud Deployment",
+        status: TaskStatus.TODO,
+        priority: TaskPriority.HIGH,
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 4),
+      },
+      {
+        ownerId: demo.id,
+        title: "Study Prisma Relations",
+        description: "Learn how User, Task, and Notification models are connected using Prisma relations.",
         course: "Database Systems",
         status: TaskStatus.TODO,
         priority: TaskPriority.MEDIUM,
@@ -54,15 +74,41 @@ async function main() {
       },
       {
         ownerId: demo.id,
-        title: "Submit lab reflection",
-        description: "Write what was learned from the lab activity.",
-        course: "Software Engineering",
+        title: "Prepare Database Diagram",
+        description: "Draw a simple ER diagram showing users, tasks, and notifications.",
+        course: "Database Systems",
+        status: TaskStatus.TODO,
+        priority: TaskPriority.MEDIUM,
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 6),
+      },
+      {
+        ownerId: demo.id,
+        title: "Add Search Feature Demo",
+        description: "Demonstrate how students can filter tasks by keyword and status on the All Tasks page.",
+        course: "Web Development",
         status: TaskStatus.DONE,
+        priority: TaskPriority.MEDIUM,
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24),
+      },
+      {
+        ownerId: demo.id,
+        title: "Write README Documentation",
+        description: "Add setup steps, tech stack, demo login, testing commands, and deployment notes.",
+        course: "Professional Practice",
+        status: TaskStatus.TODO,
         priority: TaskPriority.LOW,
-        dueDate: new Date(Date.now() - 1000 * 60 * 60 * 24),
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 8),
+      },
+      {
+        ownerId: demo.id,
+        title: "Review Auth.js Session Handling",
+        description: "Understand how server-side session protection works in the dashboard layout.",
+        course: "Security",
+        status: TaskStatus.IN_PROGRESS,
+        priority: TaskPriority.MEDIUM,
+        dueDate: new Date(Date.now() + 1000 * 60 * 60 * 24 * 9),
       },
     ],
-    skipDuplicates: true,
   });
 }
 
