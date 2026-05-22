@@ -141,3 +141,17 @@ npm run db:deploy
 ## Credibility notes
 
 This demo follows official Next.js App Router conventions, Prisma’s Next.js/PostgreSQL workflow, and Supabase’s recommendation to use connection pooling/Supavisor for serverless database connections. The dashboard is protected inside the server layout instead of `middleware.ts` because Next.js 16 renamed middleware to Proxy, and importing Prisma/Auth logic into request-level proxy code can cause runtime and client-generation issues during local demos.
+
+## Important Auth.js note for Next.js 16
+
+This demo uses the Auth.js v5 App Router API, so `next-auth` is pinned to `5.0.0-beta.31`. Do not replace it with `next-auth: latest`, because the stable latest tag can install NextAuth v4, where `handlers` is not exported from `NextAuth()`.
+
+If you see `Cannot destructure property 'GET' of handlers as it is undefined`, run:
+
+```bash
+rm -rf node_modules package-lock.json .next
+npm install
+npm run dev
+```
+
+Next.js 16 deprecates `middleware.ts` in favor of `proxy.ts`. This app intentionally protects dashboard routes inside `app/dashboard/layout.tsx`, so no middleware/proxy file is needed.

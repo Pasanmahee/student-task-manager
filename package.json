@@ -27,7 +27,7 @@
     "date-fns": "latest",
     "lucide-react": "latest",
     "next": "latest",
-    "next-auth": "latest",
+    "next-auth": "5.0.0-beta.31",
     "react": "latest",
     "react-dom": "latest",
     "zod": "latest",
