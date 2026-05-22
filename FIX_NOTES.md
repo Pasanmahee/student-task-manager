@@ -30,3 +30,25 @@ If dependencies are already installed:
 npm run db:generate
 npm run dev
 ```
+
+## Second fix: Prisma ORM 7 compatibility
+
+The previous version still used the Prisma 6 schema pattern:
+
+```prisma
+url       = env("DATABASE_URL")
+directUrl = env("DIRECT_URL")
+```
+
+Prisma 7 rejects those fields. This updated zip moves connection URLs to `prisma.config.ts` and uses `@prisma/adapter-pg` in both `lib/prisma.ts` and `prisma/seed.ts`.
+
+Run a clean install after extracting this version:
+
+```bash
+rm -rf node_modules package-lock.json .next
+npm install
+npm run db:generate
+npm run db:migrate
+npm run db:seed
+npm run dev
+```

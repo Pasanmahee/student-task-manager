@@ -1,5 +1,8 @@
 # Student Task Manager
 
+> **Prisma 7 note:** this project uses the Prisma ORM 7 configuration style. Database URLs are in `prisma.config.ts`, not inside `prisma/schema.prisma`, and runtime queries use `@prisma/adapter-pg`.
+
+
 A presentation-ready live demo project for teaching **modern full stack development** to university students.
 
 ## Stack

@@ -16,7 +16,8 @@
     "db:migrate": "prisma migrate dev",
     "db:deploy": "prisma migrate deploy",
     "db:seed": "tsx prisma/seed.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:validate": "prisma validate"
   },
   "dependencies": {
     "@auth/prisma-adapter": "latest",
@@ -29,7 +30,9 @@
     "next-auth": "latest",
     "react": "latest",
     "react-dom": "latest",
-    "zod": "latest"
+    "zod": "latest",
+    "@prisma/adapter-pg": "latest",
+    "dotenv": "latest"
   },
   "devDependencies": {
     "@playwright/test": "latest",
