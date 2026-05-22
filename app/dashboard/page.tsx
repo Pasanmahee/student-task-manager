@@ -29,9 +29,9 @@ export default async function DashboardPage() {
         <section>
           <div className="mb-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase tracking-[0.25em] text-sky-300">Dashboard preview</p>
-              <h2 className="text-xl font-black text-white">Latest tasks</h2>
-              <p className="mt-1 text-sm text-slate-400">Showing only the newest few tasks. Open All Tasks to search and manage the full list.</p>
+              <p className="text-xs font-medium uppercase tracking-[0.18em] text-blue-700">Dashboard preview</p>
+              <h2 className="text-xl font-semibold text-gray-950">Latest tasks</h2>
+              <p className="mt-1 text-sm text-gray-600">Showing the newest tasks only. Open All Tasks to search and manage the full list.</p>
             </div>
             <Link href="/dashboard/tasks" className="btn-primary inline-flex min-w-[150px] items-center justify-center gap-2 whitespace-nowrap">
               <span>View all tasks</span> <ArrowRight className="h-4 w-4 shrink-0" />

@@ -25,7 +25,7 @@ export function BrowserNotificationButton() {
       <button onClick={enableNotifications} className="btn-primary inline-flex items-center gap-2">
         <BellRing className="h-5 w-5" /> Enable browser notifications
       </button>
-      {message && <p className="mt-3 text-sm text-slate-300">{message}</p>}
+      {message && <p className="mt-3 text-sm text-blue-700">{message}</p>}
     </div>
   );
 }

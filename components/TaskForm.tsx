@@ -1,7 +1,7 @@
 "use client";
 
 import { createTask, type TaskFormState } from "@/app/dashboard/actions";
-import { AlignLeft, BookOpen, CalendarDays, CheckCircle2, Clock3, Flag, PlusCircle, Type } from "lucide-react";
+import { PlusCircle } from "lucide-react";
 import type { ReactNode } from "react";
 import { useActionState, useEffect, useRef } from "react";
 
@@ -26,18 +26,9 @@ const timeOptions = Array.from({ length: 96 }, (_, index) => {
   return { value, label };
 });
 
-function FieldLabel({
-  icon,
-  children,
-}: {
-  icon: ReactNode;
-  children: ReactNode;
-}) {
+function FieldLabel({ children }: { children: ReactNode }) {
   return (
-    <span className="mb-1.5 flex items-center gap-2 text-sm font-semibold text-slate-300">
-      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-slate-700 bg-slate-900/70 text-sky-300">
-        {icon}
-      </span>
+    <span className="mb-1.5 block text-sm font-medium text-blue-800">
       {children}
     </span>
   );
@@ -45,11 +36,11 @@ function FieldLabel({
 
 function FieldError({ messages }: { messages?: string[] }) {
   if (!messages?.length) return null;
-  return <p className="mt-1.5 text-xs font-semibold text-red-200">{messages[0]}</p>;
+  return <p className="mt-1.5 text-xs font-semibold text-red-700">{messages[0]}</p>;
 }
 
 function fieldClass(messages?: string[]) {
-  return messages?.length ? "input border-red-400/70" : "input";
+  return messages?.length ? "input input-error" : "input";
 }
 
 export function TaskForm() {
@@ -61,18 +52,18 @@ export function TaskForm() {
   }, [state.ok]);
 
   return (
-    <form ref={formRef} action={formAction} className="card p-4" noValidate>
-      <h2 className="mb-3 text-lg font-black text-white">Add new task</h2>
+    <form ref={formRef} action={formAction} className="card border-l-4 border-l-blue-500 p-4" noValidate>
+      <h2 className="mb-3 text-lg font-semibold text-blue-950">Add new task</h2>
 
       {state.message && (
-        <p className={`mb-3 rounded-xl p-3 text-sm font-semibold ${state.ok ? "bg-emerald-500/15 text-emerald-200" : "bg-red-500/15 text-red-200"}`}>
+        <p className={`mb-3 rounded-lg p-3 text-sm font-medium ${state.ok ? "border border-emerald-200 bg-emerald-50 text-emerald-700" : "border border-red-200 bg-red-50 text-red-700"}`}>
           {state.message}
         </p>
       )}
 
       <div className="task-form-grid">
         <label className="field-block md:col-span-2">
-          <FieldLabel icon={<Type className="h-3.5 w-3.5" />}>Task title</FieldLabel>
+          <FieldLabel>Task title</FieldLabel>
           <input
             name="title"
             className={fieldClass(state.errors.title)}
@@ -87,7 +78,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block">
-          <FieldLabel icon={<BookOpen className="h-3.5 w-3.5" />}>Course / module</FieldLabel>
+          <FieldLabel>Course / module</FieldLabel>
           <input
             name="course"
             className={fieldClass(state.errors.course)}
@@ -100,7 +91,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block">
-          <FieldLabel icon={<Flag className="h-3.5 w-3.5" />}>Priority</FieldLabel>
+          <FieldLabel>Priority</FieldLabel>
           <select name="priority" className={fieldClass(state.errors.priority)} defaultValue={state.values.priority ?? "MEDIUM"} aria-label="Priority">
             {TASK_PRIORITIES.map((priority) => (
               <option key={priority} value={priority}>{priority.charAt(0) + priority.slice(1).toLowerCase()} priority</option>
@@ -110,7 +101,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block">
-          <FieldLabel icon={<CalendarDays className="h-3.5 w-3.5" />}>Due date</FieldLabel>
+          <FieldLabel>Due date</FieldLabel>
           <input
             name="dueDate"
             type="date"
@@ -123,7 +114,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block">
-          <FieldLabel icon={<Clock3 className="h-3.5 w-3.5" />}>Due time</FieldLabel>
+          <FieldLabel>Due time</FieldLabel>
           <select
             name="dueTime"
             className={fieldClass(state.errors.dueTime)}
@@ -142,7 +133,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block md:col-span-2">
-          <FieldLabel icon={<CheckCircle2 className="h-3.5 w-3.5" />}>Status</FieldLabel>
+          <FieldLabel>Status</FieldLabel>
           <select name="status" className={fieldClass(state.errors.status)} defaultValue={state.values.status ?? "TODO"} aria-label="Status">
             <option value={TASK_STATUSES[0]}>To do</option>
             <option value={TASK_STATUSES[1]}>In progress</option>
@@ -152,7 +143,7 @@ export function TaskForm() {
         </label>
 
         <label className="field-block md:col-span-2">
-          <FieldLabel icon={<AlignLeft className="h-3.5 w-3.5" />}>Description</FieldLabel>
+          <FieldLabel>Description</FieldLabel>
           <textarea
             name="description"
             className={fieldClass(state.errors.description)}

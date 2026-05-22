@@ -53,11 +53,11 @@ export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProp
   }
 
   return (
-    <form onSubmit={submitSearch} className="card mb-5 grid gap-3 p-3 lg:grid-cols-[minmax(0,1fr)_190px_auto_auto] lg:items-center" noValidate>
+    <form onSubmit={submitSearch} className="card mb-5 grid gap-3 border-l-4 border-l-indigo-500 p-3 lg:grid-cols-[minmax(0,1fr)_190px_auto_auto] lg:items-center" noValidate>
       <label className="block min-w-0">
         <span className="sr-only">Search tasks</span>
         <div className="search-shell">
-          <Search className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
+          <Search className="h-4 w-4 shrink-0 text-blue-600" aria-hidden="true" />
           <input
             name="q"
             value={query}
@@ -91,7 +91,7 @@ export function SearchFilters({ q, status, serverError = "" }: SearchFiltersProp
         </button>
       )}
 
-      {error && <p className="rounded-xl bg-red-500/15 p-3 text-sm font-semibold text-red-200 lg:col-span-4">{error}</p>}
+      {error && <p className="rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-700 lg:col-span-4">{error}</p>}
     </form>
   );
 }

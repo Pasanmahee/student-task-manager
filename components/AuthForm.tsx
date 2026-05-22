@@ -69,10 +69,10 @@ function passwordStrength(password: string) {
     /[^A-Za-z0-9]/.test(password),
   ];
   const score = checks.filter(Boolean).length;
-  if (!password) return { label: "Required", width: "0%" };
-  if (score <= 2) return { label: "Weak", width: "35%" };
-  if (score <= 4) return { label: "Good", width: "70%" };
-  return { label: "Strong", width: "100%" };
+  if (!password) return { label: "Required", width: "0%", color: "bg-gray-200" };
+  if (score <= 2) return { label: "Weak", width: "35%", color: "bg-red-500" };
+  if (score <= 4) return { label: "Good", width: "70%", color: "bg-amber-500" };
+  return { label: "Strong", width: "100%", color: "bg-emerald-500" };
 }
 
 export function AuthForm({ mode }: { mode: Mode }) {
@@ -147,18 +147,18 @@ export function AuthForm({ mode }: { mode: Mode }) {
   const confirmPasswordInputType = showConfirmPassword ? "text" : "password";
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="card mx-auto w-full max-w-md p-6">
-      <h1 className="text-2xl font-black text-white">
+    <form onSubmit={handleSubmit} noValidate className="card mx-auto w-full max-w-md border-t-4 border-t-blue-500 p-6">
+      <h1 className="text-2xl font-semibold text-gray-950">
         {mode === "login" ? "Welcome back" : "Create account"}
       </h1>
-      <p className="mt-2 text-sm text-slate-400">
+      <p className="mt-2 text-sm text-gray-500">
         {mode === "login" ? "Login to manage your study tasks." : "Register as a student and start planning."}
       </p>
 
       <div className="mt-5 space-y-4">
         {mode === "register" && (
           <label className="block">
-            <span className="mb-1.5 block text-sm font-semibold text-slate-300">Name</span>
+            <span className="mb-1.5 block text-sm font-medium text-gray-700">Name</span>
             <input
               name="name"
               className={`input ${errors.name ? "input-error" : ""}`}
@@ -177,7 +177,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         )}
 
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-slate-300">Email</span>
+          <span className="mb-1.5 block text-sm font-medium text-gray-700">Email</span>
           <input
             name="email"
             type="email"
@@ -196,7 +196,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
         </label>
 
         <label className="block">
-          <span className="mb-1.5 block text-sm font-semibold text-slate-300">Password</span>
+          <span className="mb-1.5 block text-sm font-medium text-gray-700">Password</span>
           <div className={`password-shell ${errors.password ? "input-error" : ""}`}>
             <input
               name="password"
@@ -225,10 +225,10 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
           {mode === "register" && (
             <div id="password-help" className="mt-2">
-              <div className="h-1.5 rounded-full bg-slate-800">
-                <div className="h-full rounded-full bg-sky-400 transition-all" style={{ width: strength.width }} />
+              <div className="h-1.5 rounded-full bg-gray-100">
+                <div className={`h-full rounded-full transition-all ${strength.color}`} style={{ width: strength.width }} />
               </div>
-              <p className="mt-1.5 text-xs text-slate-400">
+              <p className="mt-1.5 text-xs text-gray-500">
                 Strength: {strength.label}. Use uppercase, lowercase, number, and symbol.
               </p>
             </div>
@@ -237,7 +237,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
         {mode === "register" && (
           <label className="block">
-            <span className="mb-1.5 block text-sm font-semibold text-slate-300">Confirm password</span>
+            <span className="mb-1.5 block text-sm font-medium text-gray-700">Confirm password</span>
             <div className={`password-shell ${errors.confirmPassword ? "input-error" : ""}`}>
               <input
                 name="confirmPassword"
@@ -268,14 +268,14 @@ export function AuthForm({ mode }: { mode: Mode }) {
       </div>
 
       {errors.form && (
-        <div className="mt-4 flex gap-2 rounded-xl border border-red-400/30 bg-red-500/15 p-3 text-sm text-red-100">
+        <div className="mt-4 flex gap-2 rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
           <p>{errors.form}</p>
         </div>
       )}
 
       {mode === "register" && !errors.form && values.password && Object.keys(validateAuthFields(values, mode)).length === 0 && (
-        <div className="mt-4 flex gap-2 rounded-xl border border-emerald-400/25 bg-emerald-500/10 p-3 text-sm text-emerald-100">
+        <div className="mt-4 flex gap-2 rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-700">
           <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" />
           <p>Account details look valid.</p>
         </div>
@@ -285,9 +285,9 @@ export function AuthForm({ mode }: { mode: Mode }) {
         {isPending ? "Please wait..." : mode === "login" ? "Login" : "Register"}
       </button>
 
-      <p className="mt-5 text-center text-sm text-slate-400">
+      <p className="mt-5 text-center text-sm text-gray-500">
         {mode === "login" ? "No account? " : "Already have an account? "}
-        <Link href={mode === "login" ? "/register" : "/login"} className="font-bold text-sky-300">
+        <Link href={mode === "login" ? "/register" : "/login"} className="font-semibold text-blue-700 hover:text-blue-800">
           {mode === "login" ? "Register" : "Login"}
         </Link>
       </p>
@@ -297,7 +297,7 @@ export function AuthForm({ mode }: { mode: Mode }) {
 
 function FieldError({ id, message }: { id: string; message: string }) {
   return (
-    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-xs text-red-200">
+    <p id={id} className="mt-1.5 flex items-center gap-1.5 text-xs font-medium text-red-700">
       <AlertCircle className="h-3.5 w-3.5 shrink-0" /> {message}
     </p>
   );
