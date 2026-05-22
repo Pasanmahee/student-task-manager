@@ -2,7 +2,7 @@
 
 import { deleteTask, updateTaskStatus } from "@/app/dashboard/actions";
 import { formatDistanceToNow } from "date-fns";
-import { CheckCircle2, Clock, Trash2 } from "lucide-react";
+import { AlertTriangle, BookOpen, CalendarClock, CheckCircle2, PlayCircle, Trash2 } from "lucide-react";
 
 type TaskItem = {
   id: string;
@@ -54,17 +54,28 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 <div className="mb-2 flex flex-wrap gap-2">
-                  <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${priorityStyles[task.priority]}`}>{task.priority}</span>
+                  <span className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs font-semibold ${priorityStyles[task.priority]}`}>
+                    {task.priority === "HIGH" && <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />}
+                    {task.priority}
+                  </span>
                   <span className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${statusStyles[task.status]}`}>{task.status.replace("_", " ")}</span>
-                  {overdue && <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">Overdue</span>}
+                  {overdue && (
+                    <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700">
+                      <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" /> Overdue
+                    </span>
+                  )}
                 </div>
                 <h3 className="text-base font-semibold text-gray-950">{task.title}</h3>
                 {task.description && <p className="mt-1.5 max-w-2xl text-sm text-gray-700">{task.description}</p>}
                 <div className="mt-2 flex flex-wrap gap-3 text-sm text-gray-500">
-                  {task.course && <span className="text-indigo-700">Course: {task.course}</span>}
+                  {task.course && (
+                    <span className="inline-flex items-center gap-1 text-indigo-700">
+                      <BookOpen className="h-4 w-4" aria-hidden="true" /> Course: {task.course}
+                    </span>
+                  )}
                   {due && (
                     <span className={`inline-flex items-center gap-1 ${overdue ? "text-red-700" : "text-amber-700"}`}>
-                      <Clock className="h-4 w-4" /> Due {formatDistanceToNow(due, { addSuffix: true })}
+                      <CalendarClock className="h-4 w-4" aria-hidden="true" /> Due {formatDistanceToNow(due, { addSuffix: true })}
                     </span>
                   )}
                 </div>
@@ -83,7 +94,9 @@ export function TaskList({ tasks, emptyMessage = "No tasks found. Add a task or 
                   <form action={updateTaskStatus}>
                     <input type="hidden" name="id" value={task.id} />
                     <input type="hidden" name="status" value={TASK_STATUS.IN_PROGRESS} />
-                    <button type="submit" className="rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100">Start</button>
+                    <button type="submit" className="inline-flex items-center gap-2 rounded-lg border border-indigo-200 bg-indigo-50 px-3 py-2 text-sm font-medium text-indigo-700 transition hover:bg-indigo-100">
+                      <PlayCircle className="h-4 w-4" /> Start
+                    </button>
                   </form>
                 )}
                 <form action={deleteTask} onSubmit={(event) => {

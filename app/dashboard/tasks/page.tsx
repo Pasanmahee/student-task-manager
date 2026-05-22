@@ -5,7 +5,7 @@ import { TaskList } from "@/components/TaskList";
 import { prisma } from "@/lib/prisma";
 import { TaskStatus } from "@prisma/client";
 import { formatZodError, taskSearchSchema } from "@/lib/validators";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ListChecks } from "lucide-react";
 import { redirect } from "next/navigation";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +43,7 @@ export default async function AllTasksPage({ searchParams }: { searchParams: Pro
     <section>
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-medium uppercase tracking-[0.18em] text-indigo-700">Task workspace</p>
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium uppercase tracking-[0.18em] text-indigo-700"><ListChecks className="h-4 w-4" aria-hidden="true" /> Task workspace</p>
           <h1 className="text-2xl font-semibold text-gray-950">All tasks</h1>
           <p className="mt-1 text-gray-600">Search, filter, complete, start, or delete every task from one page.</p>
         </div>
