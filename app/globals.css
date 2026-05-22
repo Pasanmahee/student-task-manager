@@ -135,6 +135,28 @@ textarea.input {
   box-shadow: 0 16px 55px rgba(0, 0, 0, 0.16);
 }
 
+
+.task-form-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.85rem;
+}
+.field-block {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.field-block .input,
+.field-block select.input {
+  min-width: 0;
+}
+@media (min-width: 768px) {
+  .task-form-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
 /* Keep native date controls usable without custom icons inside the input text area. */
 .native-picker-input {
   color-scheme: dark;
